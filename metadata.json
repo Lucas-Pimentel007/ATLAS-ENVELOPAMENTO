@@ -1,0 +1,8 @@
+{
+  "name": "80 Atlas Visuais do Envelopamento Automotivo",
+  "description": "80 Fichas Visuais de Envelopamento Automotivo: Do capô ao retrovisor, veja em imagens como posicionar o vinil, contornar curvas e finalizar as bordas de cada peça.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

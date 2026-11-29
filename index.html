@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>80 Atlas Visuais do Envelopamento Automotivo</title>
+    <meta name="description" content="80 Fichas Visuais de Envelopamento Automotivo: Do capô ao retrovisor, veja em imagens como posicionar o vinil, contornar curvas e finalizar as bordas de cada peça." />
+    <meta property="og:title" content="80 Atlas Visuais do Envelopamento Automotivo" />
+    <meta property="og:description" content="80 Fichas Visuais de Envelopamento Automotivo: Do capô ao retrovisor, veja em imagens como posicionar o vinil, contornar curvas e finalizar as bordas de cada peça." />
+
+    <!-- High Performance Resource Hints & Non-blocking Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://connect.facebook.net" />
+
+    <!-- Preload Hero LCP Image -->
+    <link rel="preload" as="image" href="https://i.ibb.co/fVk96k9M/mockup-pag.png" fetchpriority="high" />
+
+    <!-- Streamlined Non-blocking Google Fonts (Only essential weights 400, 700, 900) -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Outfit:wght@900&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Outfit:wght@900&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Outfit:wght@900&display=swap" /></noscript>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1174073638459737');
+    fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel Code -->
+
+    <!-- LowTrack Pixel Code -->
+    <script>
+      window.pixelId = "lt_px_649dfb64c690";
+      var a = document.createElement("script");
+      a.setAttribute("async", "");
+      a.setAttribute("defer", "");
+      a.setAttribute("src", "https://lowtrack.com.br/pixel.js");
+      document.head.appendChild(a);
+    </script>
+    <!-- End LowTrack Pixel Code -->
+
+    <!-- URL Parameters Preservation Script -->
+    <script>
+      (function() {
+        function getCurrentSearch() {
+          return window.location.search || '';
+        }
+
+        function mergeUrlParams(destUrl) {
+          if (!destUrl || typeof destUrl !== 'string') return destUrl;
+          var trimmed = destUrl.trim();
+          if (
+            !trimmed ||
+            trimmed.startsWith('#') ||
+            trimmed.startsWith('javascript:') ||
+            trimmed.startsWith('mailto:') ||
+            trimmed.startsWith('tel:') ||
+            trimmed.startsWith('whatsapp:') ||
+            trimmed.startsWith('data:')
+          ) {
+            return destUrl;
+          }
+          try {
+            var currentSearch = getCurrentSearch();
+            if (!currentSearch || currentSearch.length <= 1) return destUrl;
+            var currentParams = new URLSearchParams(currentSearch);
+            var isRelative = !/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(trimmed) && !trimmed.startsWith('//');
+            var url = new URL(trimmed, window.location.origin);
+            currentParams.forEach(function(value, key) {
+              // Preserva os parâmetros existentes do destino se já estiverem presentes e não vazios
+              if (!url.searchParams.has(key) || url.searchParams.get(key) === '') {
+                url.searchParams.set(key, value);
+              }
+            });
+            if (isRelative) {
+              return url.pathname + url.search + url.hash;
+            }
+            return url.toString();
+          } catch (e) {
+            return destUrl;
+          }
+        }
+
+        function isTargetUrl(url) {
+          if (!url || typeof url !== 'string') return false;
+          var lower = url.trim().toLowerCase();
+          if (
+            !lower ||
+            lower.startsWith('#') ||
+            lower.startsWith('javascript:') ||
+            lower.startsWith('mailto:') ||
+            lower.startsWith('tel:') ||
+            lower.startsWith('whatsapp:') ||
+            lower.startsWith('data:')
+          ) {
+            return false;
+          }
+          return (
+            lower.startsWith('http://') ||
+            lower.startsWith('https://') ||
+            lower.startsWith('//') ||
+            lower.startsWith('/') ||
+            lower.indexOf('checkout') !== -1 ||
+            lower.indexOf('pay.') !== -1 ||
+            lower.indexOf('zuptos') !== -1 ||
+            lower.indexOf('pagar') !== -1
+          );
+        }
+
+        window.mergeUrlParams = mergeUrlParams;
+
+        function updateAnchor(a) {
+          var href = a.getAttribute('href');
+          if (isTargetUrl(href)) {
+            var updated = mergeUrlParams(href);
+            if (updated !== href) {
+              a.setAttribute('href', updated);
+            }
+            var lowerHref = href.toLowerCase();
+            if (lowerHref.startsWith('http') || lowerHref.indexOf('zuptos') !== -1 || lowerHref.indexOf('checkout') !== -1) {
+              if (a.getAttribute('target') !== '_blank') {
+                a.setAttribute('target', '_blank');
+              }
+              a.setAttribute('rel', 'noopener noreferrer');
+            }
+          }
+        }
+
+        function updateForm(form) {
+          var action = form.getAttribute('action');
+          if (action && !action.startsWith('#') && !action.startsWith('javascript:')) {
+            var updated = mergeUrlParams(action);
+            if (updated !== action) {
+              form.setAttribute('action', updated);
+            }
+          }
+          var currentSearch = getCurrentSearch();
+          if (currentSearch && currentSearch.length > 1) {
+            var currentParams = new URLSearchParams(currentSearch);
+            currentParams.forEach(function(value, key) {
+              var escapedKey = key.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+              var existing = form.querySelector('input[name="' + escapedKey + '"]');
+              if (!existing) {
+                var hidden = document.createElement('input');
+                hidden.type = 'hidden';
+                hidden.name = key;
+                hidden.value = value;
+                hidden.setAttribute('data-url-param', 'true');
+                form.appendChild(hidden);
+              } else if (existing.getAttribute('data-url-param') === 'true' && existing.value !== value) {
+                existing.value = value;
+              }
+            });
+          }
+        }
+
+        function updateIframe(iframe) {
+          var src = iframe.getAttribute('src');
+          if (src && !src.startsWith('#') && !src.startsWith('javascript:') && !src.startsWith('about:') && !src.startsWith('data:')) {
+            var updated = mergeUrlParams(src);
+            if (updated !== src) {
+              iframe.setAttribute('src', updated);
+            }
+          }
+          var dataSrc = iframe.getAttribute('data-src');
+          if (dataSrc && !dataSrc.startsWith('#') && !dataSrc.startsWith('javascript:') && !dataSrc.startsWith('about:') && !dataSrc.startsWith('data:')) {
+            var updatedDataSrc = mergeUrlParams(dataSrc);
+            if (updatedDataSrc !== dataSrc) {
+              iframe.setAttribute('data-src', updatedDataSrc);
+            }
+          }
+        }
+
+        function updateOnclickElement(el) {
+          var onclickStr = el.getAttribute('onclick');
+          if (!onclickStr) return;
+          if (
+            onclickStr.indexOf('http') !== -1 ||
+            onclickStr.indexOf('location') !== -1 ||
+            onclickStr.indexOf('open') !== -1 ||
+            onclickStr.indexOf('checkout') !== -1 ||
+            onclickStr.indexOf('zuptos') !== -1 ||
+            onclickStr.indexOf('pagar') !== -1
+          ) {
+            var updatedOnclick = onclickStr.replace(/(https?:\/\/[^\s'"`)]+)/g, function(match) {
+              return mergeUrlParams(match);
+            });
+            updatedOnclick = updatedOnclick.replace(/(['"`])([^'"`]*?(?:checkout|pagar|zuptos|pay\.)[^'"`]*)\1/gi, function(_, quote, pathStr) {
+              if (/^https?:\/\//i.test(pathStr)) return quote + pathStr + quote;
+              return quote + mergeUrlParams(pathStr) + quote;
+            });
+            if (updatedOnclick !== onclickStr) {
+              el.setAttribute('onclick', updatedOnclick);
+            }
+          }
+        }
+
+        var isRunning = false;
+        function updateAllElements(root) {
+          var currentSearch = getCurrentSearch();
+          if (isRunning || !currentSearch || currentSearch.length <= 1) return;
+          isRunning = true;
+          try {
+            var scope = root && root.querySelectorAll ? root : document;
+            scope.querySelectorAll('a[href]').forEach(updateAnchor);
+            scope.querySelectorAll('form').forEach(updateForm);
+            scope.querySelectorAll('iframe').forEach(updateIframe);
+            scope.querySelectorAll('[onclick]').forEach(updateOnclickElement);
+          } finally {
+            isRunning = false;
+          }
+        }
+
+        window.updateAllElements = updateAllElements;
+
+        function scheduleUpdate() {
+          if (typeof window.requestIdleCallback === 'function') {
+            window.requestIdleCallback(function() { updateAllElements(document); }, { timeout: 1500 });
+          } else {
+            setTimeout(function() { updateAllElements(document); }, 100);
+          }
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function() { updateAllElements(document); });
+        } else {
+          scheduleUpdate();
+        }
+        window.addEventListener('load', function() { updateAllElements(document); });
+
+        // Observa novos elementos e alterações de atributos (modais, formulários, iframes, links e botões onclick)
+        if (typeof MutationObserver !== 'undefined') {
+          var pendingTimer = null;
+          var observer = new MutationObserver(function(mutations) {
+            if (isRunning || !getCurrentSearch() || getCurrentSearch().length <= 1) return;
+            var shouldUpdate = false;
+            for (var i = 0; i < mutations.length; i++) {
+              if (mutations[i].type === 'attributes') {
+                shouldUpdate = true;
+                break;
+              }
+              if (mutations[i].addedNodes && mutations[i].addedNodes.length > 0) {
+                shouldUpdate = true;
+                break;
+              }
+            }
+            if (shouldUpdate && !pendingTimer) {
+              pendingTimer = setTimeout(function() {
+                pendingTimer = null;
+                updateAllElements(document);
+              }, 50);
+            }
+          });
+          var startObserver = function() {
+            if (document.body) {
+              observer.observe(document.body, {
+                childList: true,
+                subtree: true,
+                attributes: true,
+                attributeFilter: ['href', 'src', 'data-src', 'action', 'onclick']
+              });
+            }
+          };
+          if (document.body) startObserver();
+          else document.addEventListener('DOMContentLoaded', startObserver);
+        }
+
+        // Intercepta cliques/toques/auxclick/teclado na fase de captura antes de qualquer navegação ou handler onclick
+        function handleInteractionCapture(e) {
+          if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+          var target = e.target;
+          if (!target || !target.closest) return;
+          var anchor = target.closest('a[href]');
+          if (anchor) {
+            updateAnchor(anchor);
+          }
+          var onclickEl = target.closest('[onclick]');
+          if (onclickEl) {
+            updateOnclickElement(onclickEl);
+          }
+        }
+
+        document.addEventListener('pointerdown', handleInteractionCapture, true);
+        document.addEventListener('click', handleInteractionCapture, true);
+        document.addEventListener('auxclick', handleInteractionCapture, true);
+        document.addEventListener('keydown', handleInteractionCapture, true);
+
+        // Intercepta envio de formulários (evento submit e chamada programática form.submit())
+        document.addEventListener('submit', function(e) {
+          var form = e.target;
+          if (form && form.tagName === 'FORM') {
+            updateForm(form);
+          }
+        }, true);
+
+        if (typeof HTMLFormElement !== 'undefined' && HTMLFormElement.prototype && HTMLFormElement.prototype.submit) {
+          var origFormSubmit = HTMLFormElement.prototype.submit;
+          HTMLFormElement.prototype.submit = function() {
+            try {
+              updateForm(this);
+            } catch (err) {}
+            return origFormSubmit.apply(this, arguments);
+          };
+        }
+
+        // Proxy de window.open
+        var origOpen = window.open;
+        window.open = function(url, target, features) {
+          if (typeof url === 'string') {
+            url = mergeUrlParams(url);
+          }
+          return origOpen.call(this, url, target, features);
+        };
+
+        // Proxy de location.assign e location.replace para redirecionamentos via JS
+        try {
+          if (window.location && typeof window.location.assign === 'function') {
+            var origAssign = window.location.assign.bind(window.location);
+            window.location.assign = function(url) {
+              return origAssign(typeof url === 'string' ? mergeUrlParams(url) : url);
+            };
+          }
+        } catch (err) {}
+
+        try {
+          if (window.location && typeof window.location.replace === 'function') {
+            var origReplace = window.location.replace.bind(window.location);
+            window.location.replace = function(url) {
+              return origReplace(typeof url === 'string' ? mergeUrlParams(url) : url);
+            };
+          }
+        } catch (err) {}
+      })();
+    </script>
+    <!-- End URL Parameters Preservation Script -->
+  </head>
+  <body>
+    <!-- Meta Pixel noscript -->
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1174073638459737&ev=PageView&noscript=1"
+    /></noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
