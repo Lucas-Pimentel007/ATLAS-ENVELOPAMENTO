@@ -8,24 +8,52 @@
     <meta property="og:title" content="80 Atlas Visuais do Envelopamento Automotivo" />
     <meta property="og:description" content="80 Fichas Visuais de Envelopamento Automotivo: Do capô ao retrovisor, veja em imagens como posicionar o vinil, contornar curvas e finalizar as bordas de cada peça." />
 
-    <!-- High Performance Resource Hints & Non-blocking Fonts -->
+    <!-- Preload Hero LCP Image (Responsive WebP matching img srcset) -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      imagesrcset="/images/atlas/mockup-pag-mobile.webp 750w, /images/atlas/mockup-pag.webp 1080w"
+      imagesizes="(max-width: 640px) calc(100vw - 48px), 672px"
+      fetchpriority="high"
+    />
+
+    <!-- Non-blocking Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://connect.facebook.net" />
-
-    <!-- Preload Hero LCP Image -->
-    <link rel="preload" as="image" href="https://i.ibb.co/fVk96k9M/mockup-pag.png" fetchpriority="high" />
-
-    <!-- Streamlined Non-blocking Google Fonts (Only essential weights 400, 700, 900) -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Outfit:wght@900&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Outfit:wght@900&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Outfit:wght@900&display=swap" /></noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@800;900&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@800;900&display=swap" /></noscript>
 
     <!-- Meta Pixel Code -->
     <script>
     !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    {if(f.fbq)return;
+    var ALLOWED_PIXEL_ID='1174073638459737';
+    var initedPixels={};
+    var pageViewFired=false;
+    n=f.fbq=function(){
+      var action=arguments[0];
+      var arg1=arguments[1];
+      if(action==='init'){
+        var pid=String(arg1||'');
+        if(pid!==ALLOWED_PIXEL_ID||initedPixels[pid]){
+          return;
+        }
+        initedPixels[pid]=true;
+      }else if(action==='trackSingle'||action==='trackSingleCustom'){
+        if(String(arg1||'')!==ALLOWED_PIXEL_ID){
+          return;
+        }
+        if(arguments[2]==='PageView'){
+          if(pageViewFired)return;
+          pageViewFired=true;
+        }
+      }else if(action==='track'&&arg1==='PageView'){
+        if(pageViewFired)return;
+        pageViewFired=true;
+      }
+      n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments);
+    };
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
     n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];

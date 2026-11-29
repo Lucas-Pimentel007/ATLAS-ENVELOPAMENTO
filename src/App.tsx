@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef, lazy, Suspense, useMemo, useCallback } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import {
   CheckCircle2,
   ChevronDown,
@@ -64,9 +63,8 @@ const FeatureCard = ({
   title: string;
   description: string;
 }) => (
-  <motion.div
-    whileHover={{ y: -5 }}
-    className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm flex flex-col items-start gap-4 transition-all duration-300 hover:shadow-md hover:border-[#007F86]/30"
+  <div
+    className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm flex flex-col items-start gap-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#007F86]/30"
   >
     <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-[#007F86]/10 text-[#007F86] shadow-sm shrink-0">
       <Icon size={22} />
@@ -75,7 +73,7 @@ const FeatureCard = ({
       <h3 className="font-bold text-[#123047] text-base mb-1">{title}</h3>
       <p className="text-xs text-[#243746] leading-relaxed font-medium">{description}</p>
     </div>
-  </motion.div>
+  </div>
 );
 
 const BonusCard = ({
@@ -102,8 +100,11 @@ const BonusCard = ({
       <img
         src={imageUrl}
         alt={imageAlt}
+        width={600}
+        height={600}
         loading="lazy"
         decoding="async"
+        fetchPriority="low"
         className="w-full h-full object-contain rounded-[16px] transform group-hover:scale-105 transition-transform duration-300 pointer-events-none"
       />
     </div>
@@ -118,23 +119,23 @@ const BonusCard = ({
 // --- Arrays das Fichas Visuais (Carrosséis Contínuos) ---
 // Fileira superior — movimento para a direita
 const UPPER_CARDS = [
-  { url: 'https://i.ibb.co/cdcPjbg/Ficha-08.png', alt: 'Ficha visual 08 do Atlas Visual do Envelopamento Automotivo' },
-  { url: 'https://i.ibb.co/QjTdg8qm/Ficha-03.png', alt: 'Ficha visual 03 do Atlas Visual do Envelopamento Automotivo' },
-  { url: 'https://i.ibb.co/whxz4nKN/Ficha-12.png', alt: 'Ficha visual 12 do Atlas Visual do Envelopamento Automotivo' },
-  { url: 'https://i.ibb.co/C5Dh40bT/Ficha-21.png', alt: 'Ficha visual 21 do Atlas Visual do Envelopamento Automotivo' },
-  { url: 'https://i.ibb.co/M5t2QP0S/Ficha-26.png', alt: 'Ficha visual 26 do Atlas Visual do Envelopamento Automotivo' },
+  { url: '/images/atlas/ficha-08.webp', alt: 'Ficha visual 08 do Atlas Visual do Envelopamento Automotivo' },
+  { url: '/images/atlas/ficha-03.webp', alt: 'Ficha visual 03 do Atlas Visual do Envelopamento Automotivo' },
+  { url: '/images/atlas/ficha-12.webp', alt: 'Ficha visual 12 do Atlas Visual do Envelopamento Automotivo' },
+  { url: '/images/atlas/ficha-21.webp', alt: 'Ficha visual 21 do Atlas Visual do Envelopamento Automotivo' },
+  { url: '/images/atlas/ficha-26.webp', alt: 'Ficha visual 26 do Atlas Visual do Envelopamento Automotivo' },
 ];
 
 // Fileira inferior — movimento para a esquerda
 const LOWER_CARDS = [
-  { url: 'https://i.ibb.co/S7GyyN2f/Ficha-32.png', alt: 'Ficha visual 32 do Atlas Visual do Envelopamento Automotivo' },
-  { url: 'https://i.ibb.co/bMp7CQd4/Ficha-44.png', alt: 'Ficha visual 44 do Atlas Visual do Envelopamento Automotivo' },
-  { url: 'https://i.ibb.co/gMkBggtC/Ficha-51.png', alt: 'Ficha visual 51 do Atlas Visual do Envelopamento Automotivo' },
-  { url: 'https://i.ibb.co/r1v6zHw/Ficha-58.png', alt: 'Ficha visual 58 do Atlas Visual do Envelopamento Automotivo' },
-  { url: 'https://i.ibb.co/FkZZzmk2/Ficha-63.png', alt: 'Ficha visual 63 do Atlas Visual do Envelopamento Automotivo' },
+  { url: '/images/atlas/ficha-32.webp', alt: 'Ficha visual 32 do Atlas Visual do Envelopamento Automotivo' },
+  { url: '/images/atlas/ficha-44.webp', alt: 'Ficha visual 44 do Atlas Visual do Envelopamento Automotivo' },
+  { url: '/images/atlas/ficha-51.webp', alt: 'Ficha visual 51 do Atlas Visual do Envelopamento Automotivo' },
+  { url: '/images/atlas/ficha-58.webp', alt: 'Ficha visual 58 do Atlas Visual do Envelopamento Automotivo' },
+  { url: '/images/atlas/ficha-63.webp', alt: 'Ficha visual 63 do Atlas Visual do Envelopamento Automotivo' },
 ];
 
-const REPEAT_GROUP_INDICES = [0, 1, 2, 3, 4, 5];
+const REPEAT_GROUP_INDICES = [0, 1, 2, 3];
 
 // Componente da Seção com dois carrosséis contínuos movidos por uma única rotina requestAnimationFrame
 const ContinuousCardsShowcase = () => {
@@ -288,8 +289,11 @@ const ContinuousCardsShowcase = () => {
                     <img
                       src={item.url}
                       alt={seqIdx === 0 ? item.alt : ''}
-                      loading="eager"
+                      width={200}
+                      height={283}
+                      loading="lazy"
                       decoding="async"
+                      fetchPriority="low"
                       className="w-full h-full object-contain pointer-events-none block"
                     />
                   </div>
@@ -320,8 +324,11 @@ const ContinuousCardsShowcase = () => {
                     <img
                       src={item.url}
                       alt={seqIdx === 0 ? item.alt : ''}
-                      loading="eager"
+                      width={200}
+                      height={283}
+                      loading="lazy"
                       decoding="async"
+                      fetchPriority="low"
                       className="w-full h-full object-contain pointer-events-none block"
                     />
                   </div>
@@ -337,11 +344,11 @@ const ContinuousCardsShowcase = () => {
 
 // Conversas ilustrativas fornecidas
 const PRACTICE_IMAGES = [
-  { url: 'https://i.ibb.co/PGghSYtV/5.png', alt: 'Demonstração ilustrativa 1 de consulta ao Atlas na oficina' },
-  { url: 'https://i.ibb.co/VpjtWdh9/4.png', alt: 'Demonstração ilustrativa 2 de consulta ao Atlas na oficina' },
-  { url: 'https://i.ibb.co/LDvjrBQ3/3.png', alt: 'Demonstração ilustrativa 3 de consulta ao Atlas na oficina' },
-  { url: 'https://i.ibb.co/fd0F6ys8/1.png', alt: 'Demonstração ilustrativa 4 de consulta ao Atlas na oficina' },
-  { url: 'https://i.ibb.co/JFWbwv7y/2.png', alt: 'Demonstração ilustrativa 5 de consulta ao Atlas na oficina' },
+  { url: '/images/atlas/prac-1.webp', alt: 'Demonstração ilustrativa 1 de consulta ao Atlas na oficina' },
+  { url: '/images/atlas/prac-2.webp', alt: 'Demonstração ilustrativa 2 de consulta ao Atlas na oficina' },
+  { url: '/images/atlas/prac-3.webp', alt: 'Demonstração ilustrativa 3 de consulta ao Atlas na oficina' },
+  { url: '/images/atlas/prac-4.webp', alt: 'Demonstração ilustrativa 4 de consulta ao Atlas na oficina' },
+  { url: '/images/atlas/prac-5.webp', alt: 'Demonstração ilustrativa 5 de consulta ao Atlas na oficina' },
 ];
 
 const PracticeCarousel = () => {
@@ -400,9 +407,12 @@ const PracticeCarousel = () => {
                 <img
                   src={item.url}
                   alt={item.alt}
-                  loading={index === 0 ? 'eager' : 'lazy'}
+                  width={640}
+                  height={1137}
+                  loading="lazy"
                   decoding="async"
-                  className="w-full h-auto object-contain rounded-xl sm:rounded-2xl pointer-events-none"
+                  fetchPriority="low"
+                  className="w-full h-auto aspect-[640/1137] object-contain rounded-xl sm:rounded-2xl pointer-events-none"
                 />
               </div>
             </div>
@@ -464,18 +474,15 @@ const FAQItem = ({ question, answer }: { question: string; answer: string }) => 
         </span>
         <ChevronDown className={`text-[#007F86] transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
       </button>
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden"
-          >
-            <p className="pt-3 text-[#243746] text-sm sm:text-base leading-relaxed opacity-90">{answer}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div
+        className={`grid transition-all duration-300 ease-out ${
+          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+        }`}
+      >
+        <div className="overflow-hidden">
+          <p className="pt-3 text-[#243746] text-sm sm:text-base leading-relaxed opacity-90">{answer}</p>
+        </div>
+      </div>
     </div>
   );
 };
@@ -789,15 +796,17 @@ export default function App() {
       </div>
 
       {/* Popup de Intenção de Saída (Desconto R$ 5,00 -> R$ 14,90) */}
-      <Suspense fallback={null}>
-        <UpsellModal
-          isOpen={isExitPopupOpen}
-          onClose={handleCloseExitPopup}
-          onContinueWithoutDiscount={handleContinueWithoutDiscount}
-          onCheckout={handlePopupCheckout}
-          isProcessingCheckout={isProcessingCheckout}
-        />
-      </Suspense>
+      {isExitPopupOpen && (
+        <Suspense fallback={null}>
+          <UpsellModal
+            isOpen={isExitPopupOpen}
+            onClose={handleCloseExitPopup}
+            onContinueWithoutDiscount={handleContinueWithoutDiscount}
+            onCheckout={handlePopupCheckout}
+            isProcessingCheckout={isProcessingCheckout}
+          />
+        </Suspense>
+      )}
 
       {/* 2. Hero Section */}
       <section className="relative pt-10 pb-16 md:pt-16 md:pb-24 overflow-hidden text-center mx-auto bg-white">
@@ -817,13 +826,16 @@ export default function App() {
               {/* Mockup do produto */}
               <div className="w-full max-w-2xl mx-auto mb-8 flex items-center justify-center">
                 <img
-                  src="https://i.ibb.co/fVk96k9M/mockup-pag.png"
+                  src="/images/atlas/mockup-pag.webp"
+                  srcSet="/images/atlas/mockup-pag-mobile.webp 750w, /images/atlas/mockup-pag.webp 1080w"
+                  sizes="(max-width: 640px) calc(100vw - 48px), 672px"
                   alt="80 Fichas Visuais de Envelopamento Automotivo - Mockup do Produto"
                   width={672}
-                  height={420}
+                  height={504}
                   fetchPriority="high"
+                  loading="eager"
                   decoding="async"
-                  className="w-full h-auto object-contain drop-shadow-2xl"
+                  className="w-full h-auto aspect-[4/3] object-contain drop-shadow-2xl"
                 />
               </div>
 
@@ -942,42 +954,42 @@ export default function App() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             <BonusCard
-              imageUrl="https://i.ibb.co/MD3rkf9v/B1-Or-amento-pronto-para-envelopamento-automotivo.png"
+              imageUrl="/images/atlas/bonus-1.webp"
               imageAlt="Orçamento Pronto — Por Peça ou Carro Completo"
               title="Orçamento Pronto — Por Peça ou Carro Completo"
               description="Personalize o orçamento com sua marca e mostre ao cliente quais peças serão envelopadas, qual vinil será usado e quanto o serviço vai custar. Inclui exemplos preenchidos para teto, retrovisores e carro completo."
               badge="BÔNUS 1"
             />
             <BonusCard
-              imageUrl="https://i.ibb.co/gFTdw0Kc/B2-Plano-de-Corte-Quanto-Vinil-Comprar.png"
+              imageUrl="/images/atlas/bonus-2.webp"
               imageAlt="Plano de Corte — Quanto Vinil Comprar?"
               title="Plano de Corte — Quanto Vinil Comprar?"
               description="Insira as medidas das peças e a largura do rolo para comparar duas formas de distribuir os recortes. Veja quanto vinil cada opção exige antes de comprar o material."
               badge="BÔNUS 2"
             />
             <BonusCard
-              imageUrl="https://i.ibb.co/TMmjyftN/B3-Treino-de-bancada-em-vinil.png"
+              imageUrl="/images/atlas/bonus-3.webp"
               imageAlt="Treino de Bancada — 5 Acabamentos Antes do Primeiro Carro"
               title="Treino de Bancada — 5 Acabamentos Antes do Primeiro Carro"
               description="Pratique bordas, cantos, curvas, rebaixos e emendas com retalhos de vinil. Cada exercício mostra o que observar para saber se o acabamento ficou bom ou se vale repetir o treino."
               badge="BÔNUS 3"
             />
             <BonusCard
-              imageUrl="https://i.ibb.co/1fbFfV9v/B4-Kit-Whats-App-pedidos-e-agendamentos.png"
+              imageUrl="/images/atlas/bonus-4.webp"
               imageAlt="Kit WhatsApp — Do Pedido de Preço ao Agendamento"
               title="Kit WhatsApp — Do Pedido de Preço ao Agendamento"
               description="Use oito mensagens prontas para responder ao “quanto fica?”, pedir fotos da peça, apresentar o orçamento e combinar o horário com o cliente."
               badge="BÔNUS 4"
             />
             <BonusCard
-              imageUrl="https://i.ibb.co/k6JDrWFK/B5-Vistoria-de-entrada-mapa-de-avarias.png"
+              imageUrl="/images/atlas/bonus-5.webp"
               imageAlt="Vistoria de Entrada — Mapa de Avarias do Veículo"
               title="Vistoria de Entrada — Mapa de Avarias do Veículo"
               description="Marque riscos, lascas e amassados no desenho do carro, relacione cada ponto a uma foto e registre com o cliente quais áreas receberão o vinil antes de iniciar o serviço."
               badge="BÔNUS 5"
             />
             <BonusCard
-              imageUrl="https://i.ibb.co/ksBgd87g/B6-Guia-premium-de-p-s-envelopamento.png"
+              imageUrl="/images/atlas/bonus-6.webp"
               imageAlt="Cartão Pós-Envelopamento — Guia de Cuidados com a Sua Marca"
               title="Cartão Pós-Envelopamento — Guia de Cuidados com a Sua Marca"
               description="Entregue ao cliente um cartão com a marca da sua oficina, a data da primeira lavagem e os cuidados indicados para o vinil aplicado. Pronto para imprimir ou enviar pelo WhatsApp."
@@ -1014,33 +1026,35 @@ export default function App() {
             <CountdownBadge />
           </div>
 
-          <div className="max-w-3xl mx-auto">
-            <motion.div
-              whileHover={{ y: -4 }}
-              className="bg-white rounded-[36px] p-6 sm:p-10 md:p-12 shadow-2xl shadow-[#123047]/10 flex flex-col items-center text-center border-2 border-[#007F86] relative"
+          <div className="max-w-2xl mx-auto">
+            <div
+              className="bg-white rounded-[32px] p-6 sm:p-8 shadow-2xl shadow-[#123047]/10 flex flex-col items-center text-center border-2 border-[#007F86] relative transition-transform duration-300 hover:-translate-y-1"
             >
               {/* Selo no topo acima do mockup */}
-              <div className="inline-flex items-center px-4 py-1.5 bg-[#007F86] text-white rounded-full text-[11px] sm:text-xs font-black uppercase tracking-widest shadow-sm mb-6">
+              <div className="inline-flex items-center px-4 py-1.5 bg-[#007F86] text-white rounded-full text-[11px] font-black uppercase tracking-widest shadow-sm mb-4">
                 80 FICHAS VISUAIS + 6 BÔNUS INCLUÍDOS
               </div>
 
               {/* Mockup do Atlas em destaque */}
-              <div className="w-full max-w-md mx-auto mb-8 flex items-center justify-center">
+              <div className="w-full max-w-xs sm:max-w-sm mx-auto mb-5 flex items-center justify-center">
                 <img
-                  src="https://i.ibb.co/fVk96k9M/mockup-pag.png"
+                  src="/images/atlas/mockup-pag-mobile.webp"
                   alt="Atlas Visual do Envelopamento Automotivo — Capa e fichas em destaque"
+                  width={384}
+                  height={288}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-auto object-contain drop-shadow-xl"
+                  fetchPriority="low"
+                  className="w-full h-auto aspect-[4/3] object-contain drop-shadow-xl"
                 />
               </div>
 
               {/* O que você recebe */}
-              <div className="w-full text-left mb-6">
-                <h4 className="font-display text-lg font-extrabold text-[#123047] mb-4">
+              <div className="w-full text-left mb-5">
+                <h4 className="font-display text-base sm:text-lg font-extrabold text-[#123047] mb-3">
                   O que você recebe
                 </h4>
-                <ul className="space-y-3">
+                <ul className="space-y-2.5">
                   {[
                     '80 fichas visuais de envelopamento automotivo, organizadas por peça, etapa e sintoma.',
                     'Passo a passo ilustrado para aplicar o vinil e finalizar bordas, curvas, rebaixos e emendas.',
@@ -1049,9 +1063,9 @@ export default function App() {
                     'Acesso imediato após a confirmação do pagamento.',
                     'Garantia de 7 dias.'
                   ].map((item, i) => (
-                    <li key={i} className="flex items-start gap-3 text-[#243746] font-semibold text-sm">
-                      <div className="w-5 h-5 rounded-full border-2 border-[#007F86] flex items-center justify-center text-[#007F86] shrink-0 mt-0.5">
-                        <CheckCircle2 size={12} strokeWidth={3} />
+                    <li key={i} className="flex items-start gap-2.5 text-[#243746] font-semibold text-xs sm:text-sm leading-snug">
+                      <div className="w-4 h-4 rounded-full border-2 border-[#007F86] flex items-center justify-center text-[#007F86] shrink-0 mt-0.5">
+                        <CheckCircle2 size={10} strokeWidth={3} />
                       </div>
                       <span>{item}</span>
                     </li>
@@ -1059,35 +1073,35 @@ export default function App() {
                 </ul>
               </div>
 
-              {/* Faixa cinza-clara com três momentos de uso e ícones verde-petróleo */}
-              <div className="w-full bg-[#F2F5F7] border border-slate-200/80 rounded-2xl p-4 sm:p-5 mb-8 text-left">
-                <p className="text-[#123047] font-bold text-xs sm:text-sm mb-3 text-center">
+              {/* Faixa cinza-clara compacta com três momentos de uso */}
+              <div className="w-full bg-[#F2F5F7] rounded-2xl px-4 py-3.5 mb-5 text-left">
+                <p className="text-[#123047] font-bold text-xs mb-2.5 text-center">
                   Consulte no celular ou imprima em A4 para deixar ao lado da peça.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="flex items-center gap-2.5 bg-white/80 rounded-xl p-3 border border-slate-200/60">
-                    <Smartphone size={18} className="text-[#007F86] shrink-0" />
-                    <span className="text-xs font-semibold text-[#243746]">Consulte no celular</span>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3">
+                  <div className="flex items-center justify-center sm:justify-start gap-2">
+                    <Smartphone size={16} className="text-[#007F86] shrink-0" />
+                    <span className="text-xs font-semibold text-[#243746]">No celular</span>
                   </div>
-                  <div className="flex items-center gap-2.5 bg-white/80 rounded-xl p-3 border border-slate-200/60">
-                    <Printer size={18} className="text-[#007F86] shrink-0" />
-                    <span className="text-xs font-semibold text-[#243746]">Imprima em A4 na bancada</span>
+                  <div className="flex items-center justify-center sm:justify-start gap-2">
+                    <Printer size={16} className="text-[#007F86] shrink-0" />
+                    <span className="text-xs font-semibold text-[#243746]">Impresso em A4</span>
                   </div>
-                  <div className="flex items-center gap-2.5 bg-white/80 rounded-xl p-3 border border-slate-200/60">
-                    <CheckSquare size={18} className="text-[#007F86] shrink-0" />
-                    <span className="text-xs font-semibold text-[#243746]">Confira antes da entrega</span>
+                  <div className="flex items-center justify-center sm:justify-start gap-2">
+                    <CheckSquare size={16} className="text-[#007F86] shrink-0" />
+                    <span className="text-xs font-semibold text-[#243746]">Na entrega</span>
                   </div>
                 </div>
               </div>
 
-              <div className="w-full h-px bg-slate-200 mb-6" />
+              <div className="w-full h-px bg-slate-200 mb-5" />
 
-              {/* 6 Bônus incluídos em 2 colunas no desktop e 1 no celular */}
-              <div className="w-full text-left mb-8">
-                <h4 className="font-display text-base sm:text-lg font-extrabold text-[#123047] mb-4">
+              {/* 6 Bônus incluídos listados um embaixo do outro, sem cards */}
+              <div className="w-full text-left mb-6">
+                <h4 className="font-display text-base sm:text-lg font-extrabold text-[#123047] mb-3">
                   🎁 Do primeiro orçamento à entrega: 6 bônus incluídos
                 </h4>
-                <ul className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <ul className="space-y-2.5">
                   {[
                     'Orçamento Pronto — Envie uma proposta com sua marca, usando exemplos de teto, retrovisores e carro completo.',
                     'Plano de Corte — Compare duas formas de distribuir os recortes e estime quanto vinil comprar.',
@@ -1096,7 +1110,7 @@ export default function App() {
                     'Vistoria de Entrada — Marque riscos, lascas e amassados no desenho do veículo antes de começar.',
                     'Cartão Pós-Envelopamento — Entregue os cuidados de lavagem com a sua marca e o contato da oficina.'
                   ].map((item, i) => (
-                    <li key={i} className="flex items-start gap-2.5 bg-[#F2F5F7] rounded-xl p-3.5 text-[#243746] font-semibold text-xs sm:text-sm leading-relaxed border border-slate-200/60">
+                    <li key={i} className="flex items-start gap-2.5 text-[#243746] font-semibold text-xs sm:text-sm leading-snug">
                       <Gift size={16} className="text-[#007F86] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
@@ -1105,11 +1119,11 @@ export default function App() {
               </div>
 
               {/* Bloco de Preço + Botão Laranja */}
-              <div className="w-full bg-[#F2F5F7] rounded-3xl p-6 sm:p-8 border border-[#007F86]/25 flex flex-col items-center">
-                <p className="text-sm sm:text-base font-bold text-[#123047] mb-1">
+              <div className="w-full bg-[#F2F5F7] rounded-2xl p-5 sm:p-6 border border-[#007F86]/25 flex flex-col items-center">
+                <p className="text-xs sm:text-sm font-bold text-[#123047] mb-1">
                   Atlas completo + 6 bônus por
                 </p>
-                <div className="text-4xl sm:text-5xl font-display font-black text-[#123047] mb-6 tracking-tight">
+                <div className="text-4xl sm:text-5xl font-display font-black text-[#123047] mb-4 tracking-tight">
                   R$ 19,90
                 </div>
 
@@ -1125,16 +1139,16 @@ export default function App() {
                   onAuxClick={(e) => {
                     e.currentTarget.href = getCheckoutUrl(CHECKOUT_PRINCIPAL_URL);
                   }}
-                  className="cta-pulse-btn block w-full py-4 sm:py-5 px-6 bg-[#FF5A00] hover:bg-[#E64D00] active:bg-[#CC4400] text-white rounded-2xl text-base sm:text-xl font-black transition-colors shadow-xl shadow-[#FF5A00]/35 text-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123047]"
+                  className="cta-pulse-btn block w-full py-4 px-6 bg-[#FF5A00] hover:bg-[#E64D00] active:bg-[#CC4400] text-white rounded-2xl text-base sm:text-lg font-black transition-colors shadow-xl shadow-[#FF5A00]/35 text-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123047]"
                 >
                   QUERO AS 80 FICHAS + 6 BÔNUS
                 </a>
 
-                <p className="text-xs sm:text-sm text-[#243746] font-semibold mt-4">
+                <p className="text-xs text-[#243746] font-semibold mt-3">
                   Acesso imediato após a confirmação do pagamento · Garantia de 7 dias
                 </p>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -1145,12 +1159,13 @@ export default function App() {
           <div className="bg-[#F2F5F7] border border-slate-200/80 rounded-[2.5rem] sm:rounded-[3rem] p-8 sm:p-14 flex flex-col md:flex-row items-center gap-8 md:gap-14 text-center md:text-left relative overflow-hidden shadow-sm">
             <div className="relative shrink-0 flex items-center justify-center">
               <img
-                src="https://i.ibb.co/3mHqcydK/selo-garantia.webp"
+                src="/images/selo-garantia.webp"
                 alt="7 Dias de Garantia Incondicional"
                 width={144}
                 height={144}
                 loading="lazy"
                 decoding="async"
+                fetchPriority="low"
                 className="w-28 h-28 sm:w-36 sm:h-36 object-contain"
               />
             </div>
@@ -1278,46 +1293,41 @@ export default function App() {
       </footer>
 
       {/* Modal informativo para links do rodapé */}
-      <AnimatePresence>
-        {legalModal && (
+      {legalModal && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#123047]/80 backdrop-blur-xs animate-modal-fade"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLegalModal(null)}
+        >
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#123047]/80 backdrop-blur-xs"
-            role="dialog"
-            aria-modal="true"
-            onClick={() => setLegalModal(null)}
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 text-left shadow-2xl border border-slate-200 animate-modal-pop"
           >
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 text-left shadow-2xl border border-slate-200"
+            <button
+              type="button"
+              onClick={() => setLegalModal(null)}
+              aria-label="Fechar"
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#F2F5F7] hover:bg-slate-200 text-[#123047] flex items-center justify-center cursor-pointer"
             >
-              <button
-                type="button"
-                onClick={() => setLegalModal(null)}
-                aria-label="Fechar"
-                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#F2F5F7] hover:bg-slate-200 text-[#123047] flex items-center justify-center cursor-pointer"
-              >
-                <X size={16} />
-              </button>
-              <h3 className="font-display text-xl font-black text-[#123047] mb-3 pr-8">
-                {legalModal === 'contato' && 'Contato'}
-                {legalModal === 'privacidade' && 'Política de Privacidade'}
-                {legalModal === 'termos' && 'Termos de Uso'}
-              </h3>
-              <p className="text-sm text-[#243746] leading-relaxed">
-                {legalModal === 'contato' &&
-                  'Para dúvidas sobre o acesso ao Atlas Visual do Envelopamento Automotivo, suporte ou solicitação de garantia dentro do prazo de 7 dias, utilize as instruções enviadas após a confirmação da compra.'}
-                {legalModal === 'privacidade' &&
-                  'Respeitamos sua privacidade. Os dados informados durante a finalização da compra são utilizados exclusivamente para processar o pagamento e liberar o acesso ao Atlas Visual do Envelopamento Automotivo e seus 6 bônus.'}
-                {legalModal === 'termos' &&
-                  'O Atlas Visual do Envelopamento Automotivo é um material digital para consulta técnica e apoio na oficina. A reprodução, revenda ou distribuição não autorizada dos arquivos é proibida.'}
-              </p>
-            </motion.div>
+              <X size={16} />
+            </button>
+            <h3 className="font-display text-xl font-black text-[#123047] mb-3 pr-8">
+              {legalModal === 'contato' && 'Contato'}
+              {legalModal === 'privacidade' && 'Política de Privacidade'}
+              {legalModal === 'termos' && 'Termos de Uso'}
+            </h3>
+            <p className="text-sm text-[#243746] leading-relaxed">
+              {legalModal === 'contato' &&
+                'Para dúvidas sobre o acesso ao Atlas Visual do Envelopamento Automotivo, suporte ou solicitação de garantia dentro do prazo de 7 dias, utilize as instruções enviadas após a confirmação da compra.'}
+              {legalModal === 'privacidade' &&
+                'Respeitamos sua privacidade. Os dados informados durante a finalização da compra são utilizados exclusivamente para processar o pagamento e liberar o acesso ao Atlas Visual do Envelopamento Automotivo e seus 6 bônus.'}
+              {legalModal === 'termos' &&
+                'O Atlas Visual do Envelopamento Automotivo é um material digital para consulta técnica e apoio na oficina. A reprodução, revenda ou distribuição não autorizada dos arquivos é proibida.'}
+            </p>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </div>
   );
 }

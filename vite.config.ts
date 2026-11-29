@@ -9,6 +9,7 @@ export default defineConfig(({mode}) => {
     plugins: [react(), tailwindcss()],
     define: {
       'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
+      ...(mode === 'production' ? { 'process.env.NODE_ENV': JSON.stringify('production') } : {}),
     },
     resolve: {
       alias: {
@@ -22,9 +23,6 @@ export default defineConfig(({mode}) => {
           manualChunks(id) {
             if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
               return 'vendor-react';
-            }
-            if (id.includes('node_modules/motion')) {
-              return 'vendor-motion';
             }
             if (id.includes('node_modules/lucide-react')) {
               return 'vendor-icons';
